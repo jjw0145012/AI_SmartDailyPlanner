@@ -158,9 +158,17 @@ export function ScheduleView({ user }: { user: User }) {
     } catch (err: any) {
       console.error("Schedule generation error:", err);
       let message = "일정 생성 중 오류가 발생했습니다.";
-      if (err.message?.includes("RESOURCE_EXHAUSTED") || err.message?.includes("429") || err.message?.includes("quota")) {
+      
+      const errorMsg = err.message || "";
+      
+      if (errorMsg.includes("GEMINI_API_KEY")) {
+        message = errorMsg; // Show the specific instruction about API key
+      } else if (errorMsg.includes("RESOURCE_EXHAUSTED") || errorMsg.includes("429") || errorMsg.includes("quota")) {
         message = "AI 사용량이 임계치를 초과했습니다. 무료 티어의 경우 1분당 요청 횟수가 제한될 수 있습니다. 1~2분 후 '다시 시도'를 눌러주세요. 지속적으로 발생할 경우 설정 > 비밀번호 및 보안 섹션(또는 앱 설정)에서 유료 API 키를 등록하면 할당량을 늘릴 수 있습니다.";
+      } else {
+        message = `오류: ${errorMsg || "알 수 없는 문제가 발생했습니다."}`;
       }
+      
       setError(message);
     } finally {
       setIsGenerating(false);
