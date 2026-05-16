@@ -5,8 +5,8 @@ let genAI: GoogleGenAI | null = null;
 function getGenAI() {
   if (!genAI) {
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      throw new Error("GEMINI_API_KEY가 설정되지 않았습니다. Vercel 환경 변수를 확인해주세요.");
+    if (!apiKey || apiKey === "") {
+      throw new Error("GEMINI_API_KEY가 설정되지 않았습니다. Vercel 프로젝트 설정(Environment Variables)에서 이 변수를 추가하고 다시 배포(Redeploy)해 주세요.");
     }
     genAI = new GoogleGenAI({ apiKey });
   }
