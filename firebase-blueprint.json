@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Basic user information and global settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "desiredSleepDuration": { "type": "number", "description": "Desired sleep hours (e.g., 8)" }
+      },
+      "required": ["userId", "email"]
+    },
+    "FixedEvent": {
+      "title": "Fixed Event",
+      "description": "Specific appointments or school schedules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "date": { "type": "string" },
+        "isRecurring": { "type": "boolean", "description": "Whether this event occurs every day" },
+        "isSpecialDay": { "type": "boolean", "description": "Whether this event defines the day's theme" },
+        "excludeSpecial": { "type": "boolean", "description": "Exclude recurring event on special days" },
+        "onlySpecial": { "type": "boolean", "description": "Apply recurring event only on special days" },
+        "subTasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "completed": { "type": "boolean" }
+            }
+          }
+        },
+        "userId": { "type": "string" }
+      },
+      "required": ["title", "startTime", "endTime", "userId"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "General requests for AI schedule optimization.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "content": { "type": "string" },
+        "isSpecialOnly": { "type": "boolean", "description": "Whether this feedback applies only to special days" },
+        "userId": { "type": "string" }
+      },
+      "required": ["content", "userId"]
+    },
+    "BehaviorPattern": {
+      "title": "Behavior Pattern",
+      "description": "Typical duration for daily activities.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "action": { "type": "string" },
+        "duration": { "type": "number", "description": "Duration in minutes" },
+        "userId": { "type": "string" }
+      },
+      "required": ["action", "duration", "userId"]
+    },
+    "OptimizationLog": {
+      "title": "Optimization Log",
+      "description": "AI suggestions and applied buffer times.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "appliedBuffers": { "type": "object" },
+        "feedback": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Store user profiles."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": "FixedEvent",
+      "description": "Events for a specific user."
+    },
+    "/users/{userId}/patterns/{patternId}": {
+      "schema": "BehaviorPattern",
+      "description": "Behavior patterns for a specific user."
+    },
+    "/users/{userId}/feedbacks/{feedbackId}": {
+      "schema": "Feedback",
+      "description": "User global feedback list."
+    },
+    "/users/{userId}/optimizations/{logId}": {
+      "schema": "OptimizationLog",
+      "description": "Logs of AI optimizations."
+    },
+    "/users/{userId}/schedules/{date}": {
+      "schema": "object",
+      "description": "Cached AI generated schedule for a specific date."
+    }
+  }
+}

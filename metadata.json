@@ -1,0 +1,6 @@
+{
+  "name": "Routine AI - 스마트 일과 플래너",
+  "description": "사용자의 행동 패턴을 분석하여 최적의 여유 시간을 포함한 하루 일정을 자동 생성해주는 인공지능 플래너 앱입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
